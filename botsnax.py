@@ -43,6 +43,7 @@ async def on_message(message):
 
 ########### SNACKPACK###########
 #yes I know this code sucks, but it works
+
     if '!snakpack' in message.content:
         try:
             pack_num = int(message.content[10:])
@@ -69,7 +70,6 @@ async def on_message(message):
 ########### CATCH ###########
 
     elif '!catch' in message.content and not message.author.bot:
-        #print(message.content[7:])
         snak_catch = message.content[7:]
         try:
             with open('snaks/current_snak.txt') as y:
@@ -125,7 +125,7 @@ async def on_message(message):
                 snak_lines = snak_list.readlines()
                 snak_name = snak_lines[rnd_f - 1].strip()
                 
-                await message.channel.send(f'a snak appeared', file=discord.File(f'snaks/{rnd_f}.png')) #TODO skal ændres, så navnet ikke kommer med i beskeden
+                await message.channel.send(f'a snak appeared', file=discord.File(f'snaks/{rnd_f}.png'))
                 
                 with open('snaks/current_snak.txt', 'w') as cur_snak:
                     cur_snak.write(f'{snak_name}')
